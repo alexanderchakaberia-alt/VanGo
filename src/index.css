@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-snow: #f4f8ff;
+  --color-snowdrift: #e8eef8;
+  --color-ice: #d0e4f7;
+  --color-sky: #0d2444;
+  --color-midnight: #071529;
+  --color-navy: #0f3460;
+  --color-blue: #1565c0;
+  --color-electric: #38b6ff;
+  --color-electric2: #00d4ff;
+  --color-pine: #1a4a2e;
+  --color-pine-lt: #2d7a4a;
+  --color-red-run: #e53935;
+  --color-orange: #f57c00;
+  --color-muted: #6e8bb3;
+
+  --font-sans: "Outfit", sans-serif;
+  --font-display: "Bebas Neue", sans-serif;
+
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+}
+
+@layer base {
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans bg-snow text-sky min-h-screen overflow-x-hidden;
+  }
+}
+
+@layer utilities {
+  .text-stroke-electric {
+    -webkit-text-stroke: 2px var(--color-electric);
+  }
+
+  .aurora-pulse {
+    animation: auroraPulse 8s ease-in-out infinite;
+  }
+
+  .snow-fall {
+    animation: fall linear infinite;
+  }
+
+  .star-twinkle {
+    animation: twinkle ease-in-out infinite;
+  }
+
+  .dot-pulse {
+    animation: pulse 2s infinite;
+  }
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+@keyframes auroraPulse {
+  0%, 100% { opacity: 0.4; transform: scaleX(1); }
+  50% { opacity: 1; transform: scaleX(1.05); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.4); }
+}
